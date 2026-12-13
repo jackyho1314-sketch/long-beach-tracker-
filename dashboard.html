@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浪澄灣兩房走勢 Dashboard｜The Long Beach</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-hsbc: #db0011;
+      --accent-6d: #1d4ed8;
+      --accent-8a: #0f766e;
+      --accent-9b: #b45309;
+      --accent-tx: #db0011;
+      --positive: #059669;
+      --positive-bg: #ecfdf5;
+      --negative: #dc2626;
+      --negative-bg: #fef2f2;
+      --neutral-bg: #f1f5f9;
+      --demo-bg: #fffbeb;
+      --demo-border: #fde68a;
+      --demo-text: #92400e;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: "PingFang HK", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .estate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent-6d);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--positive);
+      flex-shrink: 0;
+    }
+
+    .status-dot.local {
+      background: #2563eb;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* Demo notice banner */
+    .demo-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--demo-bg);
+      border: 1px solid var(--demo-border);
+      color: var(--demo-text);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+
+    .demo-banner.visible {
+      display: flex;
+    }
+
+    .demo-banner-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      white-space: nowrap;
+    }
+
+    /* Section labels */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Summary Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .summary-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--card-accent, var(--accent-6d));
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .unit-label {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .hsbc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-hsbc);
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .hsbc-diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-hsbc);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .price-block {
+      margin-bottom: 14px;
+    }
+
+    .price-main {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .price-main.no-data {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .price-unit-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-left: 4px;
+    }
+
+    .price-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    .change-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      min-height: 28px;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .delta-pill.up {
+      color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .delta-pill.down {
+      color: var(--negative);
+      background: var(--negative-bg);
+    }
+
+    .delta-pill.flat {
+      color: var(--text-secondary);
+      background: var(--neutral-bg);
+    }
+
+    .delta-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .source-link {
+      color: var(--accent-6d);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Panel Card (Chart & Table) */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title-wrap h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .panel-title-wrap p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Segmented toggle */
+    .segmented {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .segmented button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Chart Legend */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .legend-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .legend-chip.hidden-series {
+      opacity: 0.42;
+      background: transparent;
+    }
+
+    .legend-chip.empty-series {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .legend-swatch.dashed {
+      background: repeating-linear-gradient(
+        to right,
+        currentColor 0,
+        currentColor 4px,
+        transparent 4px,
+        transparent 7px
+      );
+      height: 2.5px;
+    }
+
+    .legend-empty-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Chart Container */
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      user-select: none;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      padding: 11px 14px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      min-width: 210px;
+      max-width: 280px;
+      z-index: 20;
+      font-size: 12.5px;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-date {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .tooltip-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 4px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .tooltip-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .tooltip-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .tooltip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tooltip-val {
+      text-align: right;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .tooltip-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 28px 6px 10px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.filter-select:focus {
+      border-color: var(--accent-6d);
+    }
+
+    .type-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .type-pill {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .type-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .type-pill.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .btn-reset {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-6d);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .btn-reset.visible {
+      display: inline-block;
+    }
+
+    .btn-reset:hover {
+      text-decoration: underline;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      transition: color 0.12s ease;
+    }
+
+    thead th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody td {
+      padding: 13px 14px;
+      color: var(--text-primary);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .source-badge.hsbc {
+      color: #be123c;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+
+    .source-badge.listing {
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+
+    .source-badge.tx {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .unit-cell {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-cell {
+      font-weight: 700;
+    }
+
+    .demo-mini {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .cut-mini {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .demo-toggle-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--demo-text);
+      background: #ffffff;
+      border: 1px solid var(--demo-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .demo-toggle-btn:hover {
+      background: #fef3c7;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    @media (max-width: 920px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 18px 14px 40px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .chart-wrapper {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="title-row">
+          <h1>浪澄灣兩房走勢 Dashboard</h1>
+          <span class="estate-pill">The Long Beach · 大角咀</span>
+        </div>
+        <p class="subtitle">重點監察兩房單位：6座 20D、8座 20A、9座 20B｜銀行估價僅採用 HSBC 網上物業估價</p>
+      </div>
+      <div class="header-actions">
+        <div class="status-pill" id="dataSourceStatus">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">載入數據中…</span>
+        </div>
+        <button type="button" class="btn" id="btnReloadJson" title="重新讀取本地 data.json">
+          <span>載入 data.json</span>
+        </button>
+        <input type="file" id="jsonFileInput" class="hidden-input" accept=".json,application/json" />
+      </div>
+    </header>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner" id="demoBanner">
+      <div class="demo-banner-left">
+        <span class="demo-badge" id="demoBadgeText">示範數據提示</span>
+        <span id="demoBannerMsg">目前畫面包含預覽用示範紀錄（非真實抓取數字）。實際更新時將同步附加至 <strong>data.json</strong> 並保留全部歷史紀錄。</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="demo-toggle-btn" id="btnToggleDemo" style="display:none;"></button>
+        <span id="lastUpdatedLabel" class="tabular"></span>
+      </div>
+    </div>
+
+    <!-- Top Summary Cards -->
+    <section aria-label="重點單位最新 HSBC 估價摘要">
+      <div class="section-header">
+        <div class="section-title">重點單位最新 HSBC 網上估價</div>
+        <div class="section-hint">按最新估價日期與上週紀錄自動計算變動百分比；未有紀錄顯示「查無資料」</div>
+      </div>
+      <div class="cards-grid" id="summaryCards"></div>
+    </section>
+
+    <!-- Interactive Line Chart -->
+    <section class="panel" aria-label="估價與屋苑兩房成交呎價走勢圖">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>估價與屋苑兩房成交走勢</h2>
+          <p>按日期對比重點單位 HSBC 估價及屋苑兩房實際成交水平（點擊圖例可切換顯示）</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="圖表數值單位切換">
+          <button type="button" class="active" data-metric="psf">按實用呎價（$/呎）</button>
+          <button type="button" data-metric="price_million">按總價（萬）</button>
+        </div>
+      </div>
+
+      <div class="chart-legend" id="chartLegend"></div>
+
+      <div class="chart-wrapper" id="chartWrapper">
+        <svg class="chart-svg" id="trendChart" aria-label="浪澄灣估價及成交折線圖"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </section>
+
+    <!-- Records Table -->
+    <section class="panel" aria-label="物業紀錄明細表">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>紀錄明細表</h2>
+          <p>每筆數字均附帶資料日期與來源連結，支援按座數、類型篩選及點擊欄位排序</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label class="filter-label" for="blockFilter">座數</label>
+            <select id="blockFilter" class="filter-select">
+              <option value="ALL">全部座數</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">類型</span>
+            <div class="type-pills" id="typeFilterPills">
+              <button type="button" class="type-pill active" data-type="ALL">全部類型</button>
+              <button type="button" class="type-pill" data-type="HSBC估價">HSBC估價</button>
+              <button type="button" class="type-pill" data-type="放盤叫價">放盤叫價</button>
+              <button type="button" class="type-pill" data-type="實際成交">實際成交</button>
+            </div>
+          </div>
+        </div>
+        <div class="filter-meta">
+          <span id="recordCountLabel" class="tabular">顯示 0 筆紀錄</span>
+          <button type="button" class="btn-reset" id="btnResetFilters">重設篩選</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="date">資料日期 <span class="sort-icon">↓</span></th>
+              <th>類型</th>
+              <th>座數單位</th>
+              <th class="num sortable" data-sort="area">實用面積 <span class="sort-icon"></span></th>
+              <th class="num sortable" data-sort="price_million">總價（萬） <span class="sort-icon"></span></th>
+              <th class="num sortable" data-sort="psf">實用呎價 <span class="sort-icon"></span></th>
+              <th>來源網址</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>常駐守則：銀行估價只查 HSBC｜所有數字均附資料日期與來源網址｜更新只增不刪 <code>data.json</code></span>
+      <span>提示：雙擊 <code>開啟Dashboard.command</code> 可一鍵啟動本地伺服器即時同步 <code>data.json</code></span>
+    </footer>
+  </div>
+
+  <!-- 若以雙擊 file:// 開啟，優先透過 data.js 避開瀏覽器 CORS 限制 -->
+  <script src="./data.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 內嵌保底示範快照（當 data.json 與 data.js 皆無法載入時使用）
+      const FALLBACK_DATA = {
+        estate: "浪澄灣（The Long Beach）",
+        currency: "HKD",
+        price_unit: "萬",
+        monitored_units: ["6座 20D", "8座 20A", "9座 20B"],
+        last_updated: "2026-12-13",
+        records: [
+          {
+            date: "2026-12-06",
+            source: "HSBC估價",
+            unit: "6座 20D",
+            area: 549,
+            price_million: 980,
+            psf: 17851,
+            url: "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+            is_demo: true,
+            note: "示範預覽數據（非真實抓取紀錄）"
+          },
+          {
+            date: "2026-12-13",
+            source: "HSBC估價",
+            unit: "6座 20D",
+            area: 549,
+            price_million: 992,
+            psf: 18069,
+            url: "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+            is_demo: true,
+            note: "示範預覽數據（非真實抓取紀錄）"
+          },
+          {
+            date: "2026-12-13",
+            source: "實際成交",
+            unit: "8座 20A",
+            area: 548,
+            price_million: 965,
+            psf: 17609,
+            url: "https://hk.centanet.com/findproperty/zh-HK/Home/SearchResult?estate=%E6%B5%AA%E6%BE%84%E7%81%A3",
+            is_demo: true,
+            note: "示範預覽數據（非真實抓取紀錄）"
+          }
+        ]
+      };
+
+      const MONITORED_UNITS = [
+        { label: "6座 20D", key: "6座20D", color: "#1d4ed8" },
+        { label: "8座 20A", key: "8座20A", color: "#0f766e" },
+        { label: "9座 20B", key: "9座20B", color: "#b45309" }
+      ];
+
+      const TX_SERIES_COLOR = "#db0011";
+      const LISTING_SERIES_COLOR = "#7c3aed";
+
+      const state = {
+        raw: null,
+        allRecords: [],
+        records: [],
+        hideDemo: true,
+        metric: "psf", // 'psf' | 'price_million'
+        hiddenSeries: new Set(),
+        blockFilter: "ALL",
+        typeFilter: "ALL",
+        sortField: "date",
+        sortDir: "desc"
+      };
+
+      // Helpers
+      function normalizeUnit(unit) {
+        return String(unit || "").replace(/\s+/g, "").toUpperCase();
+      }
+
+      function extractBlock(unit) {
+        const str = String(unit || "").trim();
+        const match = str.match(/^(\d+)\s*座/);
+        if (match) return match[1] + "座";
+        const fallback = str.match(/^(第?\d+座|Block\s*\d+)/i);
+        return fallback ? fallback[1].replace(/\s+/g, "") : "其他";
+      }
+
+      function isFiniteNum(v) {
+        return typeof v === "number" && Number.isFinite(v);
+      }
+
+      function formatNumber(n, decimals = 0) {
+        if (!isFiniteNum(n)) return "查無資料";
+        return n.toLocaleString("en-HK", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function formatPrice(val) {
+        if (!isFiniteNum(val)) return "查無資料";
+        const decimals = Number.isInteger(val) ? 0 : 1;
+        return formatNumber(val, decimals);
+      }
+
+      function parseDateMs(dateStr) {
+        if (!dateStr) return NaN;
+        const t = Date.parse(dateStr + "T00:00:00");
+        return Number.isNaN(t) ? Date.parse(dateStr) : t;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getHostname(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, "");
+        } catch {
+          return "來源連結";
+        }
+      }
+
+      function normalizePayload(payload) {
+        if (Array.isArray(payload)) {
+          return {
+            estate: "浪澄灣（The Long Beach）",
+            last_updated: "",
+            records: payload
+          };
+        }
+        return {
+          estate: payload?.estate || "浪澄灣（The Long Beach）",
+          last_updated: payload?.last_updated || "",
+          records: Array.isArray(payload?.records) ? payload.records : []
+        };
+      }
+
+      function setStatus(text, isLive) {
+        const dot = document.getElementById("statusDot");
+        const label = document.getElementById("statusText");
+        label.textContent = text;
+        dot.classList.toggle("local", !isLive);
+      }
+
+      async function loadInitialData() {
+        const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+        if (isHttp) {
+          try {
+            const resp = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+            if (resp.ok) {
+              const json = await resp.json();
+              setStatus("即時讀取 data.json", true);
+              applyData(json);
+              return;
+            }
+          } catch (err) {
+            // fall through to local script / fallback
+          }
+        }
+
+        if (window.LONG_BEACH_DATA) {
+          setStatus("本地檔案模式（同步 data.js）", false);
+          applyData(window.LONG_BEACH_DATA);
+          return;
+        }
+
+        setStatus("本地檔案模式（內嵌快照）", false);
+        applyData(FALLBACK_DATA);
+      }
+
+      function applyData(payload) {
+        const normalized = normalizePayload(payload);
+        state.raw = normalized;
+        state.allRecords = normalized.records.map((r, idx) => ({
+          ...r,
+          _id: idx,
+          area: r.area === null || r.area === "" ? null : Number(r.area),
+          price_million: r.price_million === null || r.price_million === "" ? null : Number(r.price_million),
+          psf: r.psf === null || r.psf === "" ? null : Number(r.psf)
+        }));
+
+        const hasReal = state.allRecords.some((r) => !r.is_demo);
+        state.hideDemo = hasReal;
+        syncVisibleRecords();
+      }
+
+      function syncVisibleRecords() {
+        state.records = state.hideDemo
+          ? state.allRecords.filter((r) => !r.is_demo)
+          : state.allRecords.slice();
+
+        renderDemoBanner();
+        populateBlockFilter();
+        renderSummaryCards();
+        renderChart();
+        renderTable();
+      }
+
+      function renderDemoBanner() {
+        const banner = document.getElementById("demoBanner");
+        const badgeEl = document.getElementById("demoBadgeText");
+        const msgEl = document.getElementById("demoBannerMsg");
+        const toggleBtn = document.getElementById("btnToggleDemo");
+        const lastUpdatedEl = document.getElementById("lastUpdatedLabel");
+
+        const demoCount = state.allRecords.filter((r) => r.is_demo === true).length;
+        const realCount = state.allRecords.length - demoCount;
+        banner.classList.toggle("visible", demoCount > 0);
+
+        if (demoCount > 0 && realCount > 0) {
+          toggleBtn.style.display = "inline-block";
+          if (state.hideDemo) {
+            badgeEl.textContent = "已切換真實數據";
+            msgEl.innerHTML = `已於 <strong>data.json</strong> 完整保留過往 ${demoCount} 筆歷史示範紀錄；目前僅統計並顯示 <strong>${realCount} 筆真實查證紀錄</strong>。`;
+            toggleBtn.textContent = `顯示含示範數據（+${demoCount}）`;
+          } else {
+            badgeEl.textContent = "含示範數據";
+            msgEl.innerHTML = `目前同時顯示 ${realCount} 筆真實紀錄及 ${demoCount} 筆歷史示範紀錄（已標註「示範」標籤）。`;
+            toggleBtn.textContent = "僅顯示真實紀錄";
+          }
+        } else if (demoCount > 0) {
+          toggleBtn.style.display = "none";
+          badgeEl.textContent = "示範預覽數據";
+          msgEl.innerHTML = `目前畫面包含預覽用示範紀錄（非真實抓取數字）。實際更新時將同步附加至 <strong>data.json</strong> 並保留全部歷史紀錄。`;
+        }
+
+        const dates = state.records.map((r) => r.date).filter(Boolean).sort();
+        const latest = state.raw.last_updated || dates[dates.length - 1] || "—";
+        lastUpdatedEl.textContent = "最新更新日期：" + latest;
+      }
+
+      // 1. Summary Cards
+      function getUnitValuationStats(unitKey) {
+        const hsbcRecords = state.records
+          .filter(
+            (r) =>
+              r.source === "HSBC估價" &&
+              normalizeUnit(r.unit) === unitKey &&
+              isFiniteNum(r.price_million)
+          )
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+
+        if (hsbcRecords.length === 0) {
+          return { latest: null, prev: null, pct: null, diff: null, compareLabel: "" };
+        }
+
+        const latest = hsbcRecords[hsbcRecords.length - 1];
+        const latestMs = parseDateMs(latest.date);
+
+        // 尋找上週紀錄（優先找最新日期前 4 至 14 日內最接近 7 日前之紀錄，否則取前一次紀錄）
+        const prior = hsbcRecords.filter((r) => r.date !== latest.date);
+        if (prior.length === 0) {
+          return { latest, prev: null, pct: null, diff: null, compareLabel: "暫無上週對比資料" };
+        }
+
+        const targetMs = latestMs - 7 * 86400000;
+        let weeklyCandidates = prior.filter((r) => {
+          const diffDays = (latestMs - parseDateMs(r.date)) / 86400000;
+          return diffDays >= 4 && diffDays <= 14;
+        });
+
+        let prev;
+        let prefix;
+        if (weeklyCandidates.length > 0) {
+          weeklyCandidates.sort(
+            (a, b) => Math.abs(parseDateMs(a.date) - targetMs) - Math.abs(parseDateMs(b.date) - targetMs)
+          );
+          prev = weeklyCandidates[0];
+          prefix = "較上週 " + prev.date;
+        } else {
+          prev = prior[prior.length - 1];
+          prefix = "較前次 " + prev.date;
+        }
+
+        const diff = latest.price_million - prev.price_million;
+        const pct = prev.price_million !== 0 ? (diff / prev.price_million) * 100 : 0;
+
+        return { latest, prev, pct, diff, compareLabel: prefix };
+      }
+
+      function renderSummaryCards() {
+        const container = document.getElementById("summaryCards");
+        container.innerHTML = MONITORED_UNITS.map((unitObj) => {
+          const stats = getUnitValuationStats(unitObj.key);
+          const { latest, pct, diff, compareLabel } = stats;
+
+          if (!latest) {
+            const auditRecords = state.records
+              .filter((r) => r.source === "HSBC估價" && normalizeUnit(r.unit) === unitObj.key)
+              .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+            const latestAudit = auditRecords[auditRecords.length - 1] || null;
+            const auditDate = latestAudit && latestAudit.date ? latestAudit.date : "查無資料";
+            const auditUrlHtml =
+              latestAudit && latestAudit.url
+                ? `<a class="source-link" href="${escapeHtml(latestAudit.url)}" target="_blank" rel="noopener noreferrer">HSBC 官網 ↗</a>`
+                : `<span>來源：查無資料</span>`;
+            const auditSub =
+              latestAudit && latestAudit.status === "查無資料"
+                ? "HSBC 互動表單未公開即時估價數字"
+                : "尚未收錄此單位之 HSBC 網上物業估價";
+
+            return `
+              <article class="summary-card" style="--card-accent: ${unitObj.color};">
+                <div>
+                  <div class="card-top">
+                    <div class="unit-label">${escapeHtml(unitObj.label)}</div>
+                    <span class="hsbc-tag"><span class="hsbc-diamond"></span>HSBC 估價</span>
+                  </div>
+                  <div class="price-block">
+                    <div class="price-main no-data">查無資料</div>
+                    <div class="price-sub">${auditSub}</div>
+                  </div>
+                  <div class="change-row">
+                    <span class="delta-pill flat">上週變動：查無資料</span>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span class="tabular">查證日期：${escapeHtml(auditDate)}</span>
+                  ${auditUrlHtml}
+                </div>
+              </article>
+            `;
+          }
+
+          let deltaHtml = `<span class="delta-pill flat">暫無上週紀錄</span>`;
+          if (isFiniteNum(pct)) {
+            const cls = pct > 0.005 ? "up" : pct < -0.005 ? "down" : "flat";
+            const arrow = pct > 0.005 ? "▲" : pct < -0.005 ? "▼" : "—";
+            const sign = pct > 0 ? "+" : "";
+            const diffSign = diff > 0 ? "+" : "";
+            const diffStr = `${diffSign}${formatPrice(diff)}萬`;
+            deltaHtml = `
+              <span class="delta-pill ${cls} tabular">${arrow} ${sign}${pct.toFixed(2)}%（${diffStr}）</span>
+              <span class="delta-caption tabular">${escapeHtml(compareLabel)}</span>
+            `;
+          } else {
+            deltaHtml = `<span class="delta-pill flat">${escapeHtml(compareLabel)}</span>`;
+          }
+
+          const psfText = isFiniteNum(latest.psf) ? `HK$${formatNumber(latest.psf)} / 實呎` : "呎價查無資料";
+          const areaText = isFiniteNum(latest.area) ? `實用 ${formatNumber(latest.area)} 呎` : "";
+          const subLine = areaText ? `${psfText} · ${areaText}` : psfText;
+          const demoBadge = latest.is_demo ? `<span class="demo-mini">示範</span>` : "";
+
+          const urlHtml = latest.url
+            ? `<a class="source-link" href="${escapeHtml(latest.url)}" target="_blank" rel="noopener noreferrer">HSBC 來源 ↗</a>`
+            : `<span>來源：查無資料</span>`;
+
+          return `
+            <article class="summary-card" style="--card-accent: ${unitObj.color};">
+              <div>
+                <div class="card-top">
+                  <div class="unit-label">${escapeHtml(unitObj.label)}${demoBadge}</div>
+                  <span class="hsbc-tag"><span class="hsbc-diamond"></span>HSBC 估價</span>
+                </div>
+                <div class="price-block">
+                  <div class="price-main tabular">HK$${formatPrice(latest.price_million)}<span class="price-unit-label">萬</span></div>
+                  <div class="price-sub tabular">${subLine}</div>
+                </div>
+                <div class="change-row">${deltaHtml}</div>
+              </div>
+              <div class="card-footer">
+                <span class="tabular">資料日期：${escapeHtml(latest.date || "查無資料")}</span>
+                ${urlHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // 2. Interactive SVG Line Chart
+      function buildChartSeries() {
+        const metric = state.metric;
+        const seriesList = MONITORED_UNITS.map((u) => {
+          const byDate = new Map();
+          state.records
+            .filter(
+              (r) =>
+                r.source === "HSBC估價" &&
+                normalizeUnit(r.unit) === u.key &&
+                isFiniteNum(r[metric]) &&
+                r.date
+            )
+            .forEach((r) => {
+              byDate.set(r.date, {
+                date: r.date,
+                value: r[metric],
+                price_million: r.price_million,
+                psf: r.psf,
+                area: r.area,
+                unit: r.unit,
+                source: r.source,
+                is_demo: !!r.is_demo
+              });
+            });
+
+          const points = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+          return {
+            id: "hsbc_" + u.key,
+            name: `${u.label} HSBC估價`,
+            color: u.color,
+            dashed: false,
+            shape: "circle",
+            points
+          };
+        });
+
+        // 屋苑兩房實際成交系列（同日多宗成交取平均）
+        const txByDate = new Map();
+        state.records
+          .filter((r) => r.source === "實際成交" && isFiniteNum(r[metric]) && r.date)
+          .forEach((r) => {
+            if (!txByDate.has(r.date)) txByDate.set(r.date, []);
+            txByDate.get(r.date).push(r);
+          });
+
+        const txPoints = Array.from(txByDate.entries())
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([date, list]) => {
+            const avgVal = list.reduce((acc, item) => acc + item[metric], 0) / list.length;
+            const avgPrice = list.reduce((acc, item) => acc + (item.price_million || 0), 0) / list.length;
+            const avgPsf = list.reduce((acc, item) => acc + (item.psf || 0), 0) / list.length;
+            return {
+              date,
+              value: Math.round(avgVal * 10) / 10,
+              price_million: Math.round(avgPrice * 10) / 10,
+              psf: Math.round(avgPsf),
+              count: list.length,
+              units: list.map((x) => x.unit).join("、"),
+              source: "實際成交",
+              is_demo: list.some((x) => x.is_demo)
+            };
+          });
+
+        seriesList.push({
+          id: "estate_tx",
+          name: metric === "psf" ? "屋苑兩房成交呎價" : "屋苑兩房成交總價",
+          color: TX_SERIES_COLOR,
+          dashed: true,
+          shape: "diamond",
+          points: txPoints
+        });
+
+        // 屋苑兩房放盤叫價系列（同日多宗放盤取平均）
+        const listByDate = new Map();
+        state.records
+          .filter((r) => r.source === "放盤叫價" && isFiniteNum(r[metric]) && r.date)
+          .forEach((r) => {
+            if (!listByDate.has(r.date)) listByDate.set(r.date, []);
+            listByDate.get(r.date).push(r);
+          });
+
+        const listPoints = Array.from(listByDate.entries())
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([date, list]) => {
+            const avgVal = list.reduce((acc, item) => acc + item[metric], 0) / list.length;
+            const avgPrice = list.reduce((acc, item) => acc + (item.price_million || 0), 0) / list.length;
+            const avgPsf = list.reduce((acc, item) => acc + (item.psf || 0), 0) / list.length;
+            return {
+              date,
+              value: Math.round(avgVal * 10) / 10,
+              price_million: Math.round(avgPrice * 10) / 10,
+              psf: Math.round(avgPsf),
+              count: list.length,
+              units: list.map((x) => x.unit).join("、"),
+              source: "放盤叫價",
+              is_demo: list.some((x) => x.is_demo)
+            };
+          });
+
+        seriesList.push({
+          id: "estate_listing",
+          name: metric === "psf" ? "屋苑兩房放盤叫價呎價" : "屋苑兩房放盤叫價總價",
+          color: LISTING_SERIES_COLOR,
+          dashed: true,
+          shape: "circle",
+          points: listPoints
+        });
+
+        return seriesList;
+      }
+
+      function niceStep(range, targetTicks) {
+        const rough = range / Math.max(1, targetTicks);
+        const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+        const norm = rough / mag;
+        let step;
+        if (norm <= 1.5) step = 1;
+        else if (norm <= 3) step = 2;
+        else if (norm <= 7) step = 5;
+        else step = 10;
+        return step * mag;
+      }
+
+      function renderChart() {
+        const seriesList = buildChartSeries();
+        const legendEl = document.getElementById("chartLegend");
+        const svg = document.getElementById("trendChart");
+        const wrapper = document.getElementById("chartWrapper");
+        const tooltip = document.getElementById("chartTooltip");
+
+        // Render Legend
+        legendEl.innerHTML = seriesList
+          .map((s) => {
+            const isEmpty = s.points.length === 0;
+            const isHidden = state.hiddenSeries.has(s.id);
+            const cls = [
+              "legend-chip",
+              isHidden ? "hidden-series" : "",
+              isEmpty ? "empty-series" : ""
+            ]
+              .filter(Boolean)
+              .join(" ");
+            const swatchStyle = s.dashed
+              ? `color:${s.color};`
+              : `background:${s.color};`;
+            const emptyTag = isEmpty ? `<span class="legend-empty-tag">（查無資料）</span>` : "";
+            return `
+              <button type="button" class="${cls}" data-series-id="${s.id}" ${isEmpty ? "disabled" : ""}>
+                <span class="legend-swatch ${s.dashed ? "dashed" : ""}" style="${swatchStyle}"></span>
+                <span>${escapeHtml(s.name)}</span>
+                ${emptyTag}
+              </button>
+            `;
+          })
+          .join("");
+
+        legendEl.querySelectorAll(".legend-chip:not([disabled])").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.seriesId;
+            if (state.hiddenSeries.has(id)) state.hiddenSeries.delete(id);
+            else state.hiddenSeries.add(id);
+            renderChart();
+          });
+        });
+
+        const visibleSeries = seriesList.filter(
+          (s) => !state.hiddenSeries.has(s.id) && s.points.length > 0
+        );
+
+        const rect = wrapper.getBoundingClientRect();
+        const width = Math.max(320, Math.floor(rect.width || 960));
+        const height = Math.max(240, Math.floor(rect.height || 330));
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+
+        if (visibleSeries.length === 0) {
+          svg.innerHTML = `
+            <text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#94a3b8" font-size="14">
+              查無可顯示的走勢數據（請開啟圖例或新增紀錄）
+            </text>
+          `;
+          tooltip.classList.remove("visible");
+          return;
+        }
+
+        const allDates = Array.from(
+          new Set(visibleSeries.flatMap((s) => s.points.map((p) => p.date)))
+        ).sort();
+
+        const allValues = visibleSeries.flatMap((s) => s.points.map((p) => p.value));
+        let minVal = Math.min(...allValues);
+        let maxVal = Math.max(...allValues);
+
+        if (minVal === maxVal) {
+          const pad = state.metric === "psf" ? 500 : 30;
+          minVal = Math.max(0, minVal - pad);
+          maxVal = maxVal + pad;
+        } else {
+          const span = maxVal - minVal;
+          minVal = Math.max(0, minVal - span * 0.25);
+          maxVal = maxVal + span * 0.25;
+        }
+
+        const step = niceStep(maxVal - minVal, 4);
+        const yMin = Math.floor(minVal / step) * step;
+        const yMax = Math.ceil(maxVal / step) * step;
+
+        const pad = { top: 22, right: 32, bottom: 40, left: 74 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        const getX = (date) => {
+          if (allDates.length === 1) return pad.left + plotW / 2;
+          const idx = allDates.indexOf(date);
+          const inset = Math.min(80, plotW * 0.12);
+          const usableW = Math.max(40, plotW - inset * 2);
+          return pad.left + inset + (idx / (allDates.length - 1)) * usableW;
+        };
+
+        const getY = (val) => {
+          const ratio = (val - yMin) / Math.max(1e-6, yMax - yMin);
+          return pad.top + plotH - ratio * plotH;
+        };
+
+        let svgParts = [];
+
+        // Horizontal grid & Y labels
+        const ticks = [];
+        for (let v = yMin; v <= yMax + step * 0.001; v += step) {
+          ticks.push(Math.round(v * 100) / 100);
+        }
+
+        ticks.forEach((v) => {
+          const y = getY(v);
+          const label =
+            state.metric === "psf"
+              ? "$" + formatNumber(v)
+              : formatPrice(v) + "萬";
+          svgParts.push(`
+            <line x1="${pad.left}" y1="${y}" x2="${width - pad.right}" y2="${y}"
+              stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4" />
+            <text x="${pad.left - 12}" y="${y + 4}" text-anchor="end"
+              fill="#64748b" font-size="11.5" font-weight="500" class="tabular">${label}</text>
+          `);
+        });
+
+        // X axis baseline & date labels
+        svgParts.push(`
+          <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${width - pad.right}" y2="${pad.top + plotH}"
+            stroke="#cbd5e1" stroke-width="1" />
+        `);
+
+        const maxLabels = Math.max(2, Math.floor(plotW / 110));
+        const labelStride = Math.max(1, Math.ceil(allDates.length / maxLabels));
+        const lastDateX = getX(allDates[allDates.length - 1]);
+        let prevLabelX = -Infinity;
+        allDates.forEach((d, i) => {
+          const isLast = i === allDates.length - 1;
+          const x = getX(d);
+          if (!isLast) {
+            if (i % labelStride !== 0) return;
+            if (x - prevLabelX < 92) return;
+            if (lastDateX - x < 92) return;
+          }
+          prevLabelX = x;
+          svgParts.push(`
+            <line x1="${x}" y1="${pad.top + plotH}" x2="${x}" y2="${pad.top + plotH + 5}"
+              stroke="#cbd5e1" stroke-width="1" />
+            <text x="${x}" y="${pad.top + plotH + 22}" text-anchor="middle"
+              fill="#64748b" font-size="11.5" font-weight="600" class="tabular">${d}</text>
+          `);
+        });
+
+        // Hover crosshair (hidden initially)
+        svgParts.push(`
+          <line id="hoverGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}"
+            stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" opacity="0" />
+        `);
+
+        // Series paths & points
+        visibleSeries.forEach((s) => {
+          if (s.points.length >= 2) {
+            const pathD = s.points
+              .map((p, i) => `${i === 0 ? "M" : "L"} ${getX(p.date).toFixed(1)} ${getY(p.value).toFixed(1)}`)
+              .join(" ");
+            const dashAttr = s.dashed ? 'stroke-dasharray="6 5"' : "";
+            svgParts.push(`
+              <path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="2.75"
+                stroke-linecap="round" stroke-linejoin="round" ${dashAttr} />
+            `);
+          }
+
+          s.points.forEach((p) => {
+            const cx = getX(p.date);
+            const cy = getY(p.value);
+            const valLabel =
+              state.metric === "psf"
+                ? "$" + formatNumber(p.value)
+                : formatPrice(p.value) + "萬";
+
+            if (s.shape === "diamond") {
+              const r = 6.5;
+              const pts = `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`;
+              svgParts.push(`
+                <polygon points="${pts}" fill="${s.color}" stroke="#ffffff" stroke-width="2" />
+              `);
+            } else {
+              svgParts.push(`
+                <circle cx="${cx}" cy="${cy}" r="5.5" fill="${s.color}" stroke="#ffffff" stroke-width="2.2" />
+              `);
+            }
+
+            // 當資料點較少（<= 8 個日期）時顯示清晰數值標籤，一眼睇清重點數字
+            if (allDates.length <= 8) {
+              const offsetY = s.shape === "diamond" ? 19 : -12;
+              svgParts.push(`
+                <text x="${cx}" y="${cy + offsetY}" text-anchor="middle"
+                  fill="${s.color}" font-size="11.5" font-weight="700" class="tabular">${valLabel}</text>
+              `);
+            }
+          });
+        });
+
+        // Invisible interactive column overlays per date
+        allDates.forEach((date, idx) => {
+          const cx = getX(date);
+          const prevX = idx === 0 ? pad.left : (getX(allDates[idx - 1]) + cx) / 2;
+          const nextX = idx === allDates.length - 1 ? width - pad.right : (cx + getX(allDates[idx + 1])) / 2;
+          const colW = Math.max(24, nextX - prevX);
+          svgParts.push(`
+            <rect class="hover-zone" data-date="${date}" data-cx="${cx}"
+              x="${prevX}" y="${pad.top}" width="${colW}" height="${plotH}"
+              fill="transparent" style="cursor:crosshair;" />
+          `);
+        });
+
+        svg.innerHTML = svgParts.join("");
+
+        const guide = svg.querySelector("#hoverGuide");
+
+        function showTooltipForDate(date, cx, mouseY) {
+          const items = [];
+          visibleSeries.forEach((s) => {
+            const pt = s.points.find((p) => p.date === date);
+            if (pt) items.push({ series: s, point: pt });
+          });
+          if (items.length === 0) return;
+
+          guide.setAttribute("x1", cx);
+          guide.setAttribute("x2", cx);
+          guide.setAttribute("opacity", "1");
+
+          const rowsHtml = items
+            .map(({ series, point }) => {
+              const mainVal =
+                state.metric === "psf"
+                  ? `HK$${formatNumber(point.value)} / 呎`
+                  : `HK$${formatPrice(point.value)} 萬`;
+              const subVal =
+                state.metric === "psf"
+                  ? `總價 ${formatPrice(point.price_million)} 萬` + (point.units ? ` · ${escapeHtml(point.units)}` : "")
+                  : `呎價 $${formatNumber(point.psf)}/呎` + (point.units ? ` · ${escapeHtml(point.units)}` : "");
+              const demoMark = point.is_demo ? "（示範）" : "";
+              return `
+                <div class="tooltip-item">
+                  <div class="tooltip-name">
+                    <span class="tooltip-dot" style="background:${series.color}"></span>
+                    <span>${escapeHtml(series.name)}${demoMark}</span>
+                  </div>
+                  <div class="tooltip-val tabular">
+                    <div>${mainVal}</div>
+                    <div class="tooltip-sub">${subVal}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          tooltip.innerHTML = `
+            <div class="tooltip-date tabular">資料日期：${escapeHtml(date)}</div>
+            ${rowsHtml}
+          `;
+          tooltip.classList.add("visible");
+
+          const ttW = tooltip.offsetWidth || 230;
+          const ttH = tooltip.offsetHeight || 90;
+          let left = cx + 14;
+          if (left + ttW > width - 8) left = Math.max(8, cx - ttW - 14);
+          let top = Math.max(8, Math.min(height - ttH - 8, (mouseY || pad.top + 30) - ttH / 2));
+          tooltip.style.left = left + "px";
+          tooltip.style.top = top + "px";
+        }
+
+        function hideTooltip() {
+          guide.setAttribute("opacity", "0");
+          tooltip.classList.remove("visible");
+        }
+
+        svg.querySelectorAll(".hover-zone").forEach((zone) => {
+          zone.addEventListener("mousemove", (e) => {
+            const box = wrapper.getBoundingClientRect();
+            const mouseY = e.clientY - box.top;
+            showTooltipForDate(zone.dataset.date, Number(zone.dataset.cx), mouseY);
+          });
+          zone.addEventListener("mouseenter", (e) => {
+            const box = wrapper.getBoundingClientRect();
+            const mouseY = e.clientY - box.top;
+            showTooltipForDate(zone.dataset.date, Number(zone.dataset.cx), mouseY);
+          });
+        });
+
+        svg.addEventListener("mouseleave", hideTooltip);
+      }
+
+      // 3. Filterable & Sortable Table
+      function populateBlockFilter() {
+        const select = document.getElementById("blockFilter");
+        const baseBlocks = ["6座", "8座", "9座"];
+        const dynamicBlocks = state.records.map((r) => extractBlock(r.unit));
+        const uniqueBlocks = Array.from(new Set([...baseBlocks, ...dynamicBlocks])).sort((a, b) => {
+          const na = parseInt(a, 10);
+          const nb = parseInt(b, 10);
+          if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+          return a.localeCompare(b, "zh-HK");
+        });
+
+        const currentVal = state.blockFilter;
+        select.innerHTML =
+          `<option value="ALL">全部座數</option>` +
+          uniqueBlocks.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+        select.value = uniqueBlocks.includes(currentVal) ? currentVal : "ALL";
+        state.blockFilter = select.value;
+      }
+
+      function getSourceBadgeClass(source) {
+        if (source === "HSBC估價") return "hsbc";
+        if (source === "放盤叫價") return "listing";
+        if (source === "實際成交") return "tx";
+        return "";
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById("recordsTbody");
+        const countEl = document.getElementById("recordCountLabel");
+        const resetBtn = document.getElementById("btnResetFilters");
+
+        let filtered = state.records.filter((r) => {
+          if (state.blockFilter !== "ALL" && extractBlock(r.unit) !== state.blockFilter) {
+            return false;
+          }
+          if (state.typeFilter !== "ALL" && r.source !== state.typeFilter) {
+            return false;
+          }
+          return true;
+        });
+
+        // Sort
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        filtered.sort((a, b) => {
+          const field = state.sortField;
+          if (field === "date") {
+            const cmp = String(a.date || "").localeCompare(String(b.date || ""));
+            return cmp !== 0 ? cmp * dir : (a._id - b._id) * dir;
+          }
+          const va = isFiniteNum(a[field]) ? a[field] : -Infinity;
+          const vb = isFiniteNum(b[field]) ? b[field] : -Infinity;
+          return (va - vb) * dir;
+        });
+
+        countEl.textContent = `顯示 ${filtered.length} / ${state.records.length} 筆紀錄`;
+        const hasFilter = state.blockFilter !== "ALL" || state.typeFilter !== "ALL";
+        resetBtn.classList.toggle("visible", hasFilter);
+
+        // Update sort indicators
+        document.querySelectorAll("thead th.sortable").forEach((th) => {
+          const icon = th.querySelector(".sort-icon");
+          if (th.dataset.sort === state.sortField) {
+            icon.textContent = state.sortDir === "asc" ? "↑" : "↓";
+          } else {
+            icon.textContent = "";
+          }
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="empty-state">查無符合篩選條件的資料</td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const badgeCls = getSourceBadgeClass(r.source);
+            const areaStr = isFiniteNum(r.area) ? `${formatNumber(r.area)} 呎` : "查無資料";
+            const priceStr = isFiniteNum(r.price_million) ? `HK$${formatPrice(r.price_million)} 萬` : "查無資料";
+            const psfStr = isFiniteNum(r.psf) ? `HK$${formatNumber(r.psf)} / 呎` : "查無資料";
+            const demoTag = r.is_demo ? `<span class="demo-mini">示範</span>` : "";
+            const cutTag = r.price_cut ? `<span class="cut-mini">減價盤</span>` : "";
+            const linkLabel = r.platform ? r.platform : getHostname(r.url);
+            const urlHtml = r.url
+              ? `<a class="source-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(r.url)}">${escapeHtml(linkLabel)} ↗</a>`
+              : `<span style="color:var(--text-muted)">查無資料</span>`;
+
+            return `
+              <tr>
+                <td class="tabular">${escapeHtml(r.date || "查無資料")}</td>
+                <td><span class="source-badge ${badgeCls}">${escapeHtml(r.source || "查無資料")}</span></td>
+                <td class="unit-cell">${escapeHtml(r.unit || "查無資料")}${cutTag}${demoTag}</td>
+                <td class="num tabular">${areaStr}</td>
+                <td class="num tabular price-cell">${priceStr}</td>
+                <td class="num tabular">${psfStr}</td>
+                <td>${urlHtml}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      // Event Wiring
+      document.querySelectorAll(".segmented button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".segmented button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.metric = btn.dataset.metric;
+          renderChart();
+        });
+      });
+
+      document.getElementById("blockFilter").addEventListener("change", (e) => {
+        state.blockFilter = e.target.value;
+        renderTable();
+      });
+
+      document.querySelectorAll("#typeFilterPills .type-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#typeFilterPills .type-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.typeFilter = btn.dataset.type;
+          renderTable();
+        });
+      });
+
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        state.blockFilter = "ALL";
+        state.typeFilter = "ALL";
+        document.getElementById("blockFilter").value = "ALL";
+        document.querySelectorAll("#typeFilterPills .type-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.type === "ALL");
+        });
+        renderTable();
+      });
+
+      document.querySelectorAll("thead th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const field = th.dataset.sort;
+          if (state.sortField === field) {
+            state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+          } else {
+            state.sortField = field;
+            state.sortDir = "desc";
+          }
+          renderTable();
+        });
+      });
+
+      document.getElementById("btnToggleDemo").addEventListener("click", () => {
+        state.hideDemo = !state.hideDemo;
+        syncVisibleRecords();
+      });
+
+      // Manual JSON file picker (works even under file://)
+      const fileInput = document.getElementById("jsonFileInput");
+      document.getElementById("btnReloadJson").addEventListener("click", () => {
+        fileInput.value = "";
+        fileInput.click();
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            setStatus(`已手動載入 ${file.name}`, true);
+            applyData(parsed);
+          } catch (err) {
+            alert("無法解析 JSON 檔案，請檢查 data.json 格式是否正確。");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      // Resize observer for responsive SVG chart
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderChart, 120);
+      });
+
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>
