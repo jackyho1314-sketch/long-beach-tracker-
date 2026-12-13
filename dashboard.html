@@ -413,6 +413,122 @@
       text-decoration: underline;
     }
 
+    /* Bargain Monitor Panel */
+    .bargain-panel {
+      background: linear-gradient(180deg, #fffdfa 0%, #ffffff 100%);
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .bargain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .bargain-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bargain-card:hover {
+      border-color: #fb923c;
+      box-shadow: var(--shadow-md);
+    }
+
+    .bargain-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bargain-unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bargain-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .bargain-psf {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .bargain-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btag.cut {
+      color: #b91c1c;
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+    }
+
+    .btag.under10m {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+
+    .btag.hsbc {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btag.tx {
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+    }
+
+    .bargain-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .bargain-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
     /* Panel Card (Chart & Table) */
     .panel {
       background: var(--surface);
@@ -918,50 +1034,51 @@
     <header class="topbar">
       <div class="brand-group">
         <div class="title-row">
-          <h1>浪澄灣兩房走勢 Dashboard</h1>
+          <h1>浪澄灣兩房走勢</h1>
           <span class="estate-pill">The Long Beach · 大角咀</span>
         </div>
-        <p class="subtitle">重點監察兩房單位：6座 20D、8座 20A、9座 20B｜銀行估價僅採用 HSBC 網上物業估價</p>
+        <p class="subtitle">重點監察兩房單位：6座 20D、8座 20A、9座 20B｜HSBC 網上物業估價</p>
       </div>
       <div class="header-actions">
-        <div class="status-pill" id="dataSourceStatus">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">載入數據中…</span>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span id="lastUpdatedHeader" class="tabular">更新日期：—</span>
         </div>
-        <button type="button" class="btn" id="btnReloadJson" title="重新讀取本地 data.json">
-          <span>載入 data.json</span>
-        </button>
-        <input type="file" id="jsonFileInput" class="hidden-input" accept=".json,application/json" />
       </div>
     </header>
-
-    <!-- Demo Banner -->
-    <div class="demo-banner" id="demoBanner">
-      <div class="demo-banner-left">
-        <span class="demo-badge" id="demoBadgeText">示範數據提示</span>
-        <span id="demoBannerMsg">目前畫面包含預覽用示範紀錄（非真實抓取數字）。實際更新時將同步附加至 <strong>data.json</strong> 並保留全部歷史紀錄。</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="demo-toggle-btn" id="btnToggleDemo" style="display:none;"></button>
-        <span id="lastUpdatedLabel" class="tabular"></span>
-      </div>
-    </div>
 
     <!-- Top Summary Cards -->
     <section aria-label="重點單位最新 HSBC 估價摘要">
       <div class="section-header">
         <div class="section-title">重點單位最新 HSBC 網上估價</div>
-        <div class="section-hint">按最新估價日期與上週紀錄自動計算變動百分比；未有紀錄顯示「查無資料」</div>
+        <div class="section-hint">按最新估價日期與上週紀錄自動計算升跌</div>
       </div>
       <div class="cards-grid" id="summaryCards"></div>
     </section>
 
+    <!-- Bargain Monitor -->
+    <section class="bargain-panel" aria-label="平盤與減價盤參考">
+      <div class="panel-header" style="margin-bottom: 10px;">
+        <div class="panel-title-wrap">
+          <h2>焦點放盤參考</h2>
+          <p id="bargainBenchmarkText">對比屋苑放盤叫價、HSBC 估價均呎與近期成交均呎</p>
+        </div>
+        <div class="type-pills" id="bargainFilterPills">
+          <button type="button" class="type-pill active" data-bfilter="ALL">全部焦點</button>
+          <button type="button" class="type-pill" data-bfilter="UNDER10M">低於 1,000 萬</button>
+          <button type="button" class="type-pill" data-bfilter="CUT">減價盤</button>
+          <button type="button" class="type-pill" data-bfilter="BELOW_HSBC">低於 HSBC 均呎</button>
+        </div>
+      </div>
+      <div class="bargain-grid" id="bargainGrid"></div>
+    </section>
+
     <!-- Interactive Line Chart -->
-    <section class="panel" aria-label="估價與屋苑兩房成交呎價走勢圖">
+    <section class="panel" aria-label="近一年估價與屋苑兩房成交走勢圖">
       <div class="panel-header">
         <div class="panel-title-wrap">
-          <h2>估價與屋苑兩房成交走勢</h2>
-          <p>按日期對比重點單位 HSBC 估價及屋苑兩房實際成交水平（點擊圖例可切換顯示）</p>
+          <h2>近一年估價與屋苑兩房成交走勢</h2>
+          <p id="chartRangeLabel">顯示最近一年走勢（點擊圖例可切換顯示）</p>
         </div>
         <div class="segmented" role="tablist" aria-label="圖表數值單位切換">
           <button type="button" class="active" data-metric="psf">按實用呎價（$/呎）</button>
@@ -972,7 +1089,7 @@
       <div class="chart-legend" id="chartLegend"></div>
 
       <div class="chart-wrapper" id="chartWrapper">
-        <svg class="chart-svg" id="trendChart" aria-label="浪澄灣估價及成交折線圖"></svg>
+        <svg class="chart-svg" id="trendChart" aria-label="浪澄灣近一年估價及成交折線圖"></svg>
         <div class="chart-tooltip" id="chartTooltip"></div>
       </div>
     </section>
@@ -982,7 +1099,7 @@
       <div class="panel-header">
         <div class="panel-title-wrap">
           <h2>紀錄明細表</h2>
-          <p>每筆數字均附帶資料日期與來源連結，支援按座數、類型篩選及點擊欄位排序</p>
+          <p>按座數或類型篩選，點擊欄位標題可排序</p>
         </div>
       </div>
 
@@ -1020,7 +1137,7 @@
               <th class="num sortable" data-sort="area">實用面積 <span class="sort-icon"></span></th>
               <th class="num sortable" data-sort="price_million">總價（萬） <span class="sort-icon"></span></th>
               <th class="num sortable" data-sort="psf">實用呎價 <span class="sort-icon"></span></th>
-              <th>來源網址</th>
+              <th>來源</th>
             </tr>
           </thead>
           <tbody id="recordsTbody"></tbody>
@@ -1029,8 +1146,8 @@
     </section>
 
     <footer class="footer">
-      <span>常駐守則：銀行估價只查 HSBC｜所有數字均附資料日期與來源網址｜更新只增不刪 <code>data.json</code></span>
-      <span>提示：雙擊 <code>開啟Dashboard.command</code> 可一鍵啟動本地伺服器即時同步 <code>data.json</code></span>
+      <span>浪澄灣（The Long Beach）兩房追蹤｜銀行估價來源：HSBC 網上物業估價</span>
+      <span>各項數字均附資料日期及來源連結，僅供參考</span>
     </footer>
   </div>
 
@@ -1099,6 +1216,7 @@
         allRecords: [],
         records: [],
         hideDemo: true,
+        bargainFilter: "ALL",
         metric: "psf", // 'psf' | 'price_million'
         hiddenSeries: new Set(),
         blockFilter: "ALL",
@@ -1176,13 +1294,6 @@
         };
       }
 
-      function setStatus(text, isLive) {
-        const dot = document.getElementById("statusDot");
-        const label = document.getElementById("statusText");
-        label.textContent = text;
-        dot.classList.toggle("local", !isLive);
-      }
-
       async function loadInitialData() {
         const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
         if (isHttp) {
@@ -1190,7 +1301,6 @@
             const resp = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
             if (resp.ok) {
               const json = await resp.json();
-              setStatus("即時讀取 data.json", true);
               applyData(json);
               return;
             }
@@ -1200,12 +1310,10 @@
         }
 
         if (window.LONG_BEACH_DATA) {
-          setStatus("本地檔案模式（同步 data.js）", false);
           applyData(window.LONG_BEACH_DATA);
           return;
         }
 
-        setStatus("本地檔案模式（內嵌快照）", false);
         applyData(FALLBACK_DATA);
       }
 
@@ -1230,44 +1338,19 @@
           ? state.allRecords.filter((r) => !r.is_demo)
           : state.allRecords.slice();
 
-        renderDemoBanner();
+        renderHeaderMeta();
         populateBlockFilter();
         renderSummaryCards();
+        renderBargainMonitor();
         renderChart();
         renderTable();
       }
 
-      function renderDemoBanner() {
-        const banner = document.getElementById("demoBanner");
-        const badgeEl = document.getElementById("demoBadgeText");
-        const msgEl = document.getElementById("demoBannerMsg");
-        const toggleBtn = document.getElementById("btnToggleDemo");
-        const lastUpdatedEl = document.getElementById("lastUpdatedLabel");
-
-        const demoCount = state.allRecords.filter((r) => r.is_demo === true).length;
-        const realCount = state.allRecords.length - demoCount;
-        banner.classList.toggle("visible", demoCount > 0);
-
-        if (demoCount > 0 && realCount > 0) {
-          toggleBtn.style.display = "inline-block";
-          if (state.hideDemo) {
-            badgeEl.textContent = "已切換真實數據";
-            msgEl.innerHTML = `已於 <strong>data.json</strong> 完整保留過往 ${demoCount} 筆歷史示範紀錄；目前僅統計並顯示 <strong>${realCount} 筆真實查證紀錄</strong>。`;
-            toggleBtn.textContent = `顯示含示範數據（+${demoCount}）`;
-          } else {
-            badgeEl.textContent = "含示範數據";
-            msgEl.innerHTML = `目前同時顯示 ${realCount} 筆真實紀錄及 ${demoCount} 筆歷史示範紀錄（已標註「示範」標籤）。`;
-            toggleBtn.textContent = "僅顯示真實紀錄";
-          }
-        } else if (demoCount > 0) {
-          toggleBtn.style.display = "none";
-          badgeEl.textContent = "示範預覽數據";
-          msgEl.innerHTML = `目前畫面包含預覽用示範紀錄（非真實抓取數字）。實際更新時將同步附加至 <strong>data.json</strong> 並保留全部歷史紀錄。`;
-        }
-
+      function renderHeaderMeta() {
+        const el = document.getElementById("lastUpdatedHeader");
         const dates = state.records.map((r) => r.date).filter(Boolean).sort();
         const latest = state.raw.last_updated || dates[dates.length - 1] || "—";
-        lastUpdatedEl.textContent = "最新更新日期：" + latest;
+        el.textContent = "最新更新：" + latest;
       }
 
       // 1. Summary Cards
@@ -1409,9 +1492,124 @@
         }).join("");
       }
 
-      // 2. Interactive SVG Line Chart
-      function buildChartSeries() {
+      // 1.5 Bargain / Cheap Listing Monitor
+      function renderBargainMonitor() {
+        const grid = document.getElementById("bargainGrid");
+        const benchEl = document.getElementById("bargainBenchmarkText");
+
+        // Compute latest HSBC avg PSF across the 3 monitored units
+        const hsbcPsfs = MONITORED_UNITS.map((u) => {
+          const stats = getUnitValuationStats(u.key);
+          return stats.latest && isFiniteNum(stats.latest.psf) ? stats.latest.psf : null;
+        }).filter(isFiniteNum);
+        const avgHsbcPsf = hsbcPsfs.length > 0
+          ? Math.round(hsbcPsfs.reduce((a, b) => a + b, 0) / hsbcPsfs.length)
+          : null;
+
+        // Compute recent actual transaction avg PSF
+        const txRecords = state.records.filter((r) => r.source === "實際成交" && isFiniteNum(r.psf));
+        const avgTxPsf = txRecords.length > 0
+          ? Math.round(txRecords.reduce((a, b) => a + b.psf, 0) / txRecords.length)
+          : null;
+
+        const parts = [];
+        if (avgHsbcPsf) parts.push(`重點三單位 HSBC 均呎：HK$${formatNumber(avgHsbcPsf)}/呎`);
+        if (avgTxPsf) parts.push(`屋苑近期成交均呎（${txRecords.length}宗）：HK$${formatNumber(avgTxPsf)}/呎`);
+        benchEl.textContent = parts.length > 0
+          ? "自動篩選基準｜" + parts.join(" · ")
+          : "自動篩選減價盤及低門檻放盤";
+
+        const listings = state.records
+          .filter((r) => r.source === "放盤叫價" && isFiniteNum(r.psf) && isFiniteNum(r.price_million))
+          .map((r) => {
+            const isCut = r.price_cut === true;
+            const isUnder10m = r.price_million < 1000;
+            const hsbcGapPct = avgHsbcPsf ? ((r.psf - avgHsbcPsf) / avgHsbcPsf) * 100 : null;
+            const txGapPct = avgTxPsf ? ((r.psf - avgTxPsf) / avgTxPsf) * 100 : null;
+            const belowHsbc = isFiniteNum(hsbcGapPct) && hsbcGapPct < 0;
+            const belowTx = isFiniteNum(txGapPct) && txGapPct < 0;
+            return { ...r, isCut, isUnder10m, hsbcGapPct, txGapPct, belowHsbc, belowTx };
+          });
+
+        const matched = listings
+          .filter((item) => {
+            if (state.bargainFilter === "UNDER10M") return item.isUnder10m;
+            if (state.bargainFilter === "CUT") return item.isCut;
+            if (state.bargainFilter === "BELOW_HSBC") return item.belowHsbc;
+            return item.isCut || item.isUnder10m || item.belowHsbc || item.belowTx;
+          })
+          .sort((a, b) => a.psf - b.psf);
+
+        if (matched.length === 0) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:24px;">目前條件下查無符合的平盤紀錄</div>`;
+          return;
+        }
+
+        grid.innerHTML = matched.map((item) => {
+          const tags = [];
+          if (item.isCut) tags.push(`<span class="btag cut">減價盤</span>`);
+          if (item.isUnder10m) tags.push(`<span class="btag under10m">1,000萬以下</span>`);
+          if (item.belowHsbc) tags.push(`<span class="btag hsbc tabular">低於HSBC均呎 ${item.hsbcGapPct.toFixed(1)}%</span>`);
+          if (item.belowTx) tags.push(`<span class="btag tx tabular">低於成交均呎 ${item.txGapPct.toFixed(1)}%</span>`);
+          const linkLabel = item.platform ? item.platform : getHostname(item.url);
+          const urlHtml = item.url
+            ? `<a class="source-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel)} ↗</a>`
+            : `<span>查無資料</span>`;
+          const codeStr = item.listing_id ? ` · ${escapeHtml(item.listing_id)}` : "";
+          return `
+            <article class="bargain-card">
+              <div>
+                <div class="bargain-top">
+                  <div class="bargain-unit">${escapeHtml(item.unit)}</div>
+                  <span style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(item.platform || "放盤")}${codeStr}</span>
+                </div>
+                <div style="margin:8px 0 10px;">
+                  <div class="bargain-price tabular">HK$${formatPrice(item.price_million)} 萬</div>
+                  <div class="bargain-psf tabular">HK$${formatNumber(item.psf)} / 實呎 · 實用 ${formatNumber(item.area)} 呎</div>
+                </div>
+                <div class="bargain-tags">${tags.join("")}</div>
+                ${item.note ? `<div class="bargain-note" style="margin-top:8px;">${escapeHtml(item.note)}</div>` : ""}
+              </div>
+              <div class="bargain-footer">
+                <span class="tabular">資料日期：${escapeHtml(item.date || "查無資料")}</span>
+                ${urlHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // 2. Interactive SVG Line Chart (最近一年時間軸)
+      function formatISODate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function getOneYearWindow() {
+        const recordDates = state.records.map((r) => r.date).filter(Boolean).sort();
+        const latestStr = state.raw?.last_updated || recordDates[recordDates.length - 1] || formatISODate(new Date());
+        const endDate = new Date(latestStr + "T00:00:00");
+        const validEnd = Number.isNaN(endDate.getTime()) ? new Date() : endDate;
+        const startDate = new Date(validEnd.getFullYear() - 1, validEnd.getMonth(), validEnd.getDate());
+        return {
+          startDate,
+          endDate: validEnd,
+          startMs: startDate.getTime(),
+          endMs: validEnd.getTime(),
+          startStr: formatISODate(startDate),
+          endStr: formatISODate(validEnd)
+        };
+      }
+
+      function buildChartSeries(win) {
         const metric = state.metric;
+        const inWindow = (dateStr) => {
+          const ms = parseDateMs(dateStr);
+          return !Number.isNaN(ms) && ms >= win.startMs && ms <= win.endMs;
+        };
+
         const seriesList = MONITORED_UNITS.map((u) => {
           const byDate = new Map();
           state.records
@@ -1420,7 +1618,8 @@
                 r.source === "HSBC估價" &&
                 normalizeUnit(r.unit) === u.key &&
                 isFiniteNum(r[metric]) &&
-                r.date
+                r.date &&
+                inWindow(r.date)
             )
             .forEach((r) => {
               byDate.set(r.date, {
@@ -1449,7 +1648,7 @@
         // 屋苑兩房實際成交系列（同日多宗成交取平均）
         const txByDate = new Map();
         state.records
-          .filter((r) => r.source === "實際成交" && isFiniteNum(r[metric]) && r.date)
+          .filter((r) => r.source === "實際成交" && isFiniteNum(r[metric]) && r.date && inWindow(r.date))
           .forEach((r) => {
             if (!txByDate.has(r.date)) txByDate.set(r.date, []);
             txByDate.get(r.date).push(r);
@@ -1485,7 +1684,7 @@
         // 屋苑兩房放盤叫價系列（同日多宗放盤取平均）
         const listByDate = new Map();
         state.records
-          .filter((r) => r.source === "放盤叫價" && isFiniteNum(r[metric]) && r.date)
+          .filter((r) => r.source === "放盤叫價" && isFiniteNum(r[metric]) && r.date && inWindow(r.date))
           .forEach((r) => {
             if (!listByDate.has(r.date)) listByDate.set(r.date, []);
             listByDate.get(r.date).push(r);
@@ -1534,7 +1733,13 @@
       }
 
       function renderChart() {
-        const seriesList = buildChartSeries();
+        const win = getOneYearWindow();
+        const rangeLabel = document.getElementById("chartRangeLabel");
+        if (rangeLabel) {
+          rangeLabel.textContent = `時間範圍：${win.startStr} 至 ${win.endStr}（最近一年，點擊圖例可切換顯示）`;
+        }
+
+        const seriesList = buildChartSeries(win);
         const legendEl = document.getElementById("chartLegend");
         const svg = document.getElementById("trendChart");
         const wrapper = document.getElementById("chartWrapper");
@@ -1587,7 +1792,7 @@
         if (visibleSeries.length === 0) {
           svg.innerHTML = `
             <text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#94a3b8" font-size="14">
-              查無可顯示的走勢數據（請開啟圖例或新增紀錄）
+              近一年暫無可顯示的走勢數據
             </text>
           `;
           tooltip.classList.remove("visible");
@@ -1616,17 +1821,17 @@
         const yMin = Math.floor(minVal / step) * step;
         const yMax = Math.ceil(maxVal / step) * step;
 
-        const pad = { top: 22, right: 32, bottom: 40, left: 74 };
+        const pad = { top: 22, right: 26, bottom: 40, left: 74 };
         const plotW = width - pad.left - pad.right;
         const plotH = height - pad.top - pad.bottom;
 
-        const getX = (date) => {
-          if (allDates.length === 1) return pad.left + plotW / 2;
-          const idx = allDates.indexOf(date);
-          const inset = Math.min(80, plotW * 0.12);
-          const usableW = Math.max(40, plotW - inset * 2);
-          return pad.left + inset + (idx / (allDates.length - 1)) * usableW;
+        // 按真實日期線性分佈於最近一年區間 [startMs, endMs]
+        const spanMs = Math.max(86400000, win.endMs - win.startMs);
+        const getXByMs = (ms) => {
+          const ratio = Math.max(0, Math.min(1, (ms - win.startMs) / spanMs));
+          return pad.left + ratio * plotW;
         };
+        const getX = (date) => getXByMs(parseDateMs(date));
 
         const getY = (val) => {
           const ratio = (val - yMin) / Math.max(1e-6, yMax - yMin);
@@ -1655,31 +1860,37 @@
           `);
         });
 
-        // X axis baseline & date labels
+        // X axis baseline & monthly labels across the past 1 year
         svgParts.push(`
           <line x1="${pad.left}" y1="${pad.top + plotH}" x2="${width - pad.right}" y2="${pad.top + plotH}"
             stroke="#cbd5e1" stroke-width="1" />
         `);
 
-        const maxLabels = Math.max(2, Math.floor(plotW / 110));
-        const labelStride = Math.max(1, Math.ceil(allDates.length / maxLabels));
-        const lastDateX = getX(allDates[allDates.length - 1]);
+        const monthTicks = [];
+        const cur = new Date(win.startDate.getFullYear(), win.startDate.getMonth() + 1, 1);
+        while (cur.getTime() <= win.endMs) {
+          const ym = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}`;
+          monthTicks.push({ ms: cur.getTime(), label: ym });
+          cur.setMonth(cur.getMonth() + 1);
+        }
+
+        const minSpacing = width < 520 ? 78 : 68;
         let prevLabelX = -Infinity;
-        allDates.forEach((d, i) => {
-          const isLast = i === allDates.length - 1;
-          const x = getX(d);
-          if (!isLast) {
-            if (i % labelStride !== 0) return;
-            if (x - prevLabelX < 92) return;
-            if (lastDateX - x < 92) return;
-          }
-          prevLabelX = x;
+        monthTicks.forEach((mt) => {
+          const x = getXByMs(mt.ms);
           svgParts.push(`
-            <line x1="${x}" y1="${pad.top + plotH}" x2="${x}" y2="${pad.top + plotH + 5}"
+            <line x1="${x.toFixed(1)}" y1="${pad.top}" x2="${x.toFixed(1)}" y2="${pad.top + plotH}"
+              stroke="#f1f5f9" stroke-width="1" />
+            <line x1="${x.toFixed(1)}" y1="${pad.top + plotH}" x2="${x.toFixed(1)}" y2="${pad.top + plotH + 5}"
               stroke="#cbd5e1" stroke-width="1" />
-            <text x="${x}" y="${pad.top + plotH + 22}" text-anchor="middle"
-              fill="#64748b" font-size="11.5" font-weight="600" class="tabular">${d}</text>
           `);
+          if (x - prevLabelX >= minSpacing && width - pad.right - x >= 22) {
+            prevLabelX = x;
+            svgParts.push(`
+              <text x="${x.toFixed(1)}" y="${pad.top + plotH + 22}" text-anchor="middle"
+                fill="#64748b" font-size="11.5" font-weight="600" class="tabular">${mt.label}</text>
+            `);
+          }
         });
 
         // Hover crosshair (hidden initially)
@@ -1696,7 +1907,7 @@
               .join(" ");
             const dashAttr = s.dashed ? 'stroke-dasharray="6 5"' : "";
             svgParts.push(`
-              <path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="2.75"
+              <path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="2.5"
                 stroke-linecap="round" stroke-linejoin="round" ${dashAttr} />
             `);
           }
@@ -1704,29 +1915,16 @@
           s.points.forEach((p) => {
             const cx = getX(p.date);
             const cy = getY(p.value);
-            const valLabel =
-              state.metric === "psf"
-                ? "$" + formatNumber(p.value)
-                : formatPrice(p.value) + "萬";
 
             if (s.shape === "diamond") {
-              const r = 6.5;
-              const pts = `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`;
+              const r = 6;
+              const pts = `${cx.toFixed(1)},${(cy - r).toFixed(1)} ${(cx + r).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + r).toFixed(1)} ${(cx - r).toFixed(1)},${cy.toFixed(1)}`;
               svgParts.push(`
                 <polygon points="${pts}" fill="${s.color}" stroke="#ffffff" stroke-width="2" />
               `);
             } else {
               svgParts.push(`
-                <circle cx="${cx}" cy="${cy}" r="5.5" fill="${s.color}" stroke="#ffffff" stroke-width="2.2" />
-              `);
-            }
-
-            // 當資料點較少（<= 8 個日期）時顯示清晰數值標籤，一眼睇清重點數字
-            if (allDates.length <= 8) {
-              const offsetY = s.shape === "diamond" ? 19 : -12;
-              svgParts.push(`
-                <text x="${cx}" y="${cy + offsetY}" text-anchor="middle"
-                  fill="${s.color}" font-size="11.5" font-weight="700" class="tabular">${valLabel}</text>
+                <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${s.color}" stroke="#ffffff" stroke-width="2" />
               `);
             }
           });
@@ -1735,12 +1933,12 @@
         // Invisible interactive column overlays per date
         allDates.forEach((date, idx) => {
           const cx = getX(date);
-          const prevX = idx === 0 ? pad.left : (getX(allDates[idx - 1]) + cx) / 2;
-          const nextX = idx === allDates.length - 1 ? width - pad.right : (cx + getX(allDates[idx + 1])) / 2;
-          const colW = Math.max(24, nextX - prevX);
+          const prevX = idx === 0 ? Math.max(pad.left, cx - 20) : (getX(allDates[idx - 1]) + cx) / 2;
+          const nextX = idx === allDates.length - 1 ? Math.min(width - pad.right, cx + 20) : (cx + getX(allDates[idx + 1])) / 2;
+          const colW = Math.max(12, nextX - prevX);
           svgParts.push(`
             <rect class="hover-zone" data-date="${date}" data-cx="${cx}"
-              x="${prevX}" y="${pad.top}" width="${colW}" height="${plotH}"
+              x="${prevX.toFixed(1)}" y="${pad.top}" width="${colW.toFixed(1)}" height="${plotH}"
               fill="transparent" style="cursor:crosshair;" />
           `);
         });
@@ -1976,32 +2174,13 @@
         });
       });
 
-      document.getElementById("btnToggleDemo").addEventListener("click", () => {
-        state.hideDemo = !state.hideDemo;
-        syncVisibleRecords();
-      });
-
-      // Manual JSON file picker (works even under file://)
-      const fileInput = document.getElementById("jsonFileInput");
-      document.getElementById("btnReloadJson").addEventListener("click", () => {
-        fileInput.value = "";
-        fileInput.click();
-      });
-
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            setStatus(`已手動載入 ${file.name}`, true);
-            applyData(parsed);
-          } catch (err) {
-            alert("無法解析 JSON 檔案，請檢查 data.json 格式是否正確。");
-          }
-        };
-        reader.readAsText(file, "utf-8");
+      document.querySelectorAll("#bargainFilterPills .type-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#bargainFilterPills .type-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.bargainFilter = btn.dataset.bfilter;
+          renderBargainMonitor();
+        });
       });
 
       // Resize observer for responsive SVG chart
