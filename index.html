@@ -247,9 +247,15 @@
     /* Summary Cards */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 24px;
+    }
+
+    @media (max-width: 1120px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .summary-card {
@@ -323,7 +329,7 @@
     }
 
     .price-main {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-primary);
@@ -1037,7 +1043,7 @@
           <h1>浪澄灣兩房走勢</h1>
           <span class="estate-pill">The Long Beach · 大角咀</span>
         </div>
-        <p class="subtitle">重點監察兩房單位：6座 20D、8座 20A、9座 20B｜HSBC 網上物業估價</p>
+        <p class="subtitle">重點監察兩房單位：3座 20C、6座 20D、8座 20A、9座 20B｜HSBC 網上物業估價</p>
       </div>
       <div class="header-actions">
         <div class="status-pill">
@@ -1203,13 +1209,14 @@
       };
 
       const MONITORED_UNITS = [
-        { label: "6座 20D", key: "6座20D", color: "#1d4ed8" },
+        { label: "3座 20C", key: "3座20C", color: "#4f46e5" },
+        { label: "6座 20D", key: "6座20D", color: "#0284c7" },
         { label: "8座 20A", key: "8座20A", color: "#0f766e" },
         { label: "9座 20B", key: "9座20B", color: "#b45309" }
       ];
 
       const TX_SERIES_COLOR = "#db0011";
-      const LISTING_SERIES_COLOR = "#7c3aed";
+      const LISTING_SERIES_COLOR = "#64748b";
 
       const state = {
         raw: null,
@@ -1513,7 +1520,7 @@
           : null;
 
         const parts = [];
-        if (avgHsbcPsf) parts.push(`重點三單位 HSBC 均呎：HK$${formatNumber(avgHsbcPsf)}/呎`);
+        if (avgHsbcPsf) parts.push(`重點四單位 HSBC 均呎：HK$${formatNumber(avgHsbcPsf)}/呎`);
         if (avgTxPsf) parts.push(`屋苑近期成交均呎（${txRecords.length}宗）：HK$${formatNumber(avgTxPsf)}/呎`);
         benchEl.textContent = parts.length > 0
           ? "自動篩選基準｜" + parts.join(" · ")
@@ -2024,7 +2031,7 @@
       // 3. Filterable & Sortable Table
       function populateBlockFilter() {
         const select = document.getElementById("blockFilter");
-        const baseBlocks = ["6座", "8座", "9座"];
+        const baseBlocks = ["3座", "6座", "8座", "9座"];
         const dynamicBlocks = state.records.map((r) => extractBlock(r.unit));
         const uniqueBlocks = Array.from(new Set([...baseBlocks, ...dynamicBlocks])).sort((a, b) => {
           const na = parseInt(a, 10);
