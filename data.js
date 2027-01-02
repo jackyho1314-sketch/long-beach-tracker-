@@ -10,7 +10,7 @@ window.LONG_BEACH_DATA = {
     "8座 20A",
     "9座 20B"
   ],
-  "last_updated": "2026-12-29",
+  "last_updated": "2027-01-02",
   "records": [
     {
       "date": "2026-12-06",
@@ -536,6 +536,56 @@ window.LONG_BEACH_DATA = {
       "platform": "HSBC 網上物業估價",
       "note": "HSBC 官方即時估價（地址：九龍大角咀浪澄灣第9 座20樓B室；估價日期：2026年12月29日）",
       "property_age": 22
+    },
+    {
+      "date": "2027-01-02",
+      "source": "HSBC估價",
+      "unit": "3座 20C",
+      "area": 559,
+      "price_million": 941,
+      "psf": 16834,
+      "url": "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+      "platform": "HSBC 網上物業估價",
+      "note": "HSBC 官方即時估價（地址：九龍大角咀浪澄灣第3 座20樓C室；估價日期：2027年1月2日）",
+      "gross_area": 747,
+      "property_age": 22
+    },
+    {
+      "date": "2027-01-02",
+      "source": "HSBC估價",
+      "unit": "6座 20D",
+      "area": 559,
+      "price_million": 995,
+      "psf": 17800,
+      "url": "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+      "platform": "HSBC 網上物業估價",
+      "note": "HSBC 官方即時估價（地址：九龍大角咀浪澄灣第6 座20樓D室；估價日期：2027年1月2日）",
+      "gross_area": 747,
+      "property_age": 22
+    },
+    {
+      "date": "2027-01-02",
+      "source": "HSBC估價",
+      "unit": "8座 20A",
+      "area": 566,
+      "price_million": null,
+      "psf": null,
+      "url": "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+      "platform": "HSBC 網上物業估價",
+      "status": "查無資料",
+      "note": "查無資料：很抱歉，我們暫時未能提供物業估價服務。請稍後再試。"
+    },
+    {
+      "date": "2027-01-02",
+      "source": "HSBC估價",
+      "unit": "9座 20B",
+      "area": 563,
+      "price_million": null,
+      "psf": null,
+      "url": "https://www.hsbc.com.hk/zh-hk/mortgages/tools/property-valuation/",
+      "platform": "HSBC 網上物業估價",
+      "status": "查無資料",
+      "note": "查無資料：很抱歉，我們暫時未能提供物業估價服務。請稍後再試。"
     }
   ]
 };
